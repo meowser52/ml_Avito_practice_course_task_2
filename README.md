@@ -1,5 +1,7 @@
 # Сегментация птиц: U-Net
 
+В НАПИСАНИИ README.MD УЧАСТВОВАЛА LLMка, ДА, не руками же его писать...
+
 U-Net с энкодером ConvNeXt-Small (timm, веса ImageNet-1k) и собственным декодером. Модель предсказывает
 бинарную маску птицы: 255 — птица, 0 — фон.
 
@@ -12,7 +14,7 @@ U-Net с энкодером ConvNeXt-Small (timm, веса ImageNet-1k) и со�
 
 Метрика — средний IoU на val (1406 изображений) в исходном разрешении; птица в GT — значение ≥ 128.
 
-- **Веса лучшей модели (exp4):** __WEIGHTS_LINK__ (`weights/best.pt`, 215 MB).
+- **Веса лучшей модели (exp4):** [best.pt](https://github.com/meowser52/ml_Avito_practice_course_task_2/releases/download/v1.0/best.pt) из релиза `v1.0`, 215 MB. Скрипт ниже кладет их в `weights/best.pt`.
 - **Конфигурация обучения:** [`configs/exp4_convnext_small_448_ema.yaml`](configs/exp4_convnext_small_448_ema.yaml);
   фактическая, как она записана при обучении, — [`results/runs/exp4_convnext_small_448_ema/config.yaml`](results/runs/exp4_convnext_small_448_ema/config.yaml)
   (с `data.cache_in_memory=true` из командной строки).
@@ -23,7 +25,7 @@ U-Net с энкодером ConvNeXt-Small (timm, веса ImageNet-1k) и со�
 Python ≥ 3.10 (проверено на 3.11 и 3.12).
 
 ```bash
-git clone __REPO_URL__ && cd __REPO_NAME__
+git clone https://github.com/meowser52/ml_Avito_practice_course_task_2.git && cd ml_Avito_practice_course_task_2
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/download_weights.py   # -> weights/best.pt, проверка sha256
@@ -102,9 +104,9 @@ drive_root = Path("/content/drive/MyDrive/birds-hw")
 runs_dir = drive_root / "runs"
 runs_dir.mkdir(parents=True, exist_ok=True)
 
-repo_dir = Path("/content/__REPO_NAME__")
+repo_dir = Path("/content/ml_Avito_practice_course_task_2")
 if not repo_dir.exists():
-    subprocess.run(["git", "clone", "__REPO_URL__", str(repo_dir)], check=True)
+    subprocess.run(["git", "clone", "https://github.com/meowser52/ml_Avito_practice_course_task_2.git", str(repo_dir)], check=True)
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", str(repo_dir / "requirements.txt")], check=True)
 
 extract_dir = Path("/content/birds-data")
